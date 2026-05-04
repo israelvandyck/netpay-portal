@@ -1,0 +1,9 @@
+{
+  "name": "Net Pay Portal de Registro",
+  "description": "Plataforma para registro de clientes y agendamiento de citas para el ecosistema de pagos de Net Pay.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": []
+}

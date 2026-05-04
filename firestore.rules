@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    function isValidRegistration(data) {
+      return data.keys().hasAll(['name', 'phone', 'email', 'date', 'time', 'createdAt'])
+        && data.name is string && data.name.size() <= 200
+        && data.phone is string && data.phone.size() <= 20
+        && data.email is string && data.email.size() <= 200
+        && data.date is string && data.date.size() <= 20
+        && data.time is string && data.time.size() <= 20
+        && data.createdAt is timestamp;
+    }
+
+    match /registrations/{registrationId} {
+      allow create: if isValidRegistration(request.resource.data);
+      allow read, delete, update: if isSignedIn() && request.auth.token.email == "israelvandyck@gmail.com";
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
